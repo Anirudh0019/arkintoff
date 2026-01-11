@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Anirudh — Infrastructure Engineer</title>
+
+        <!-- ================================
+       DESIGN TOKENS (EASY LIGHT MODE PORT)
+       ================================ -->
+        <style>
+            :root {
+                --bg: #0a0a0a;
+                --surface: #141414;
+                --border: #2a2a2a;
+                --text: #e8e8e8;
+                --text-dim: #888;
+                --accent: #ffffff;
+                --green: #44ff88;
+                --yellow: #ffaa00;
+                --red: #ff4444;
+
+                --font:
+                    "SF Mono", "Monaco", "Inconsolata", "Fira Code", monospace;
+                --radius: 4px;
+                --transition-fast: 120ms ease;
+            }
+
+            /* ================================
+       BASE RESET
+       ================================ */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html,
+            body {
+                background: var(--bg);
+                color: var(--text);
+                font-family: var(--font);
+                font-size: 14.5px;
+                line-height: 1.6;
+            }
+
+            a {
+                color: var(--accent);
+                text-decoration: none;
+            }
+
+            /* ================================
+       HEADER
+       ================================ */
+            header {
+                position: sticky;
+                top: 0;
+                z-index: 100;
+                background: var(--bg);
+                border-bottom: 1px solid var(--border);
+                padding: 0.75rem 1.5rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .header-left {
+                display: flex;
+                gap: 1.5rem;
+                align-items: center;
+            }
+
+            .title {
+                font-size: 0.75rem;
+                font-weight: bold;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+            }
+
+            .status {
+                font-size: 0.65rem;
+                color: var(--green);
+            }
+
+            .header-right {
+                display: flex;
+                gap: 0.5rem;
+            }
+
+            .btn {
+                padding: 0.4rem 0.9rem;
+                font-size: 0.65rem;
+                border: 1px solid var(--border);
+                background: var(--surface);
+                color: var(--text);
+                cursor: pointer;
+                transition:
+                    background var(--transition-fast),
+                    border var(--transition-fast);
+            }
+
+            .btn:hover {
+                border-color: var(--accent);
+            }
+
+            /* ================================
+       LAYOUT
+       ================================ */
+            main {
+                max-width: 1100px;
+                margin: 0 auto;
+                padding: 1.5rem;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            section {
+                cursor: pointer;
+                background: var(--bg);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+            }
+
+            section.full {
+                grid-column: 1 / -1;
+            }
+
+            .section-header {
+                padding: 0.75rem 1rem;
+                border-bottom: 1px solid var(--border);
+                font-size: 0.6rem;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--text-dim);
+            }
+
+            .section-content {
+                padding: 1rem;
+            }
+
+            /* ================================
+       SYSTEM OVERVIEW
+       ================================ */
+            .kv {
+                display: grid;
+                grid-template-columns: 140px 1fr;
+                gap: 0.75rem 1.5rem;
+                font-size: 0.85rem;
+                max-width: 800px;
+            }
+
+            .expanded .kv {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .kv-key {
+                color: var(--text-dim);
+                text-transform: uppercase;
+                font-size: 0.6rem;
+                letter-spacing: 0.05em;
+            }
+
+            /* ================================
+       EXPERIENCE
+       ================================ */
+            .job {
+                margin-bottom: 1rem;
+            }
+
+            .job-title {
+                font-size: 0.8rem;
+                font-weight: bold;
+            }
+
+            .job-meta {
+                font-size: 0.6rem;
+                color: var(--text-dim);
+                margin-bottom: 0.4rem;
+            }
+
+            .job ul {
+                padding-left: 1rem;
+            }
+
+            .job li {
+                font-size: 0.7rem;
+                margin-bottom: 0.35rem;
+            }
+
+            /* ================================
+       SKILLS
+       ================================ */
+            .skill-group {
+                margin-bottom: 0.75rem;
+            }
+
+            .skill-title {
+                font-size: 0.6rem;
+                text-transform: uppercase;
+                color: var(--text-dim);
+                margin-bottom: 0.25rem;
+            }
+
+            .skill-list {
+                font-size: 0.75rem;
+            }
+
+            /* ================================
+       PROJECTS
+       ================================ */
+            .project {
+                margin-bottom: 0.75rem;
+            }
+
+            .project-name {
+                font-size: 0.75rem;
+                font-weight: bold;
+            }
+
+            .project-desc {
+                font-size: 0.7rem;
+                color: var(--text-dim);
+            }
+
+            /* ================================
+       METRICS
+       ================================ */
+            .metrics {
+                display: flex;
+                gap: 2rem;
+            }
+
+            .metric {
+                text-align: center;
+            }
+
+            .metric-value {
+                font-size: 1.4rem;
+                font-weight: bold;
+            }
+
+            .metric-label {
+                font-size: 0.6rem;
+                color: var(--text-dim);
+                text-transform: uppercase;
+            }
+
+            /* ================================
+       FOOTER
+       ================================ */
+            footer {
+                text-align: center;
+                padding: 2rem 1rem 1rem;
+                font-size: 0.6rem;
+                color: var(--text-dim);
+            }
+
+            /* ================================
+       SUBTLE ANIMATIONS (TOGGLEABLE)
+       ================================ */
+            body.animations-enabled section {
+                transition:
+                    transform 150ms ease,
+                    border-color 150ms ease;
+            }
+
+            body.animations-enabled section:hover {
+                transform: translateY(-3px);
+                transform: translateY(-2px);
+                border-color: var(--accent);
+            }
+
+            /* ================================
+       RESPONSIVE
+       ================================ */
+            @media (max-width: 900px) {
+                main {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* ================================
+       TILE EXPAND MODE
+       ================================ */
+            .expanded {
+                position: fixed !important;
+                inset: 0;
+                background: var(--bg);
+                z-index: 999;
+                overflow-y: auto;
+                padding: 2.5rem 1.5rem;
+            }
+
+            .expanded .section-header,
+            .expanded .section-content {
+                max-width: 1100px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .expanded .section-content {
+                margin-top: 1rem;
+            }
+
+            .expanded > .section-header,
+            .expanded > .section-content {
+                max-width: 1100px;
+                width: 100%;
+            }
+
+            .expanded::after {
+                content: "ESC to close";
+                position: fixed;
+                top: 1rem;
+                right: 1.5rem;
+                font-size: 0.7rem;
+                color: var(--text-dim);
+            }
+
+            body.has-expanded main > section:not(.expanded) {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            /* ================================
+       EXPANDED DETAIL BOX
+       ================================ */
+            .expanded-box {
+                margin-top: 2rem;
+                padding: 1.25rem 1.5rem;
+                border: 1px solid var(--border);
+                background: var(--surface);
+                max-width: 800px;
+                font-size: 0.8rem;
+                line-height: 1.65;
+            }
+
+            .expanded-box p {
+                margin-bottom: 0.75rem;
+            }
+        </style>
+    </head>
+    <body class="animations-enabled">
+        <header>
+            <div class="header-left">
+                <div class="title">Anirudh</div>
+                <div class="status">SYSTEM: STABLE</div>
+            </div>
+            <div class="header-right">
+                <button class="btn" onclick="toggleAnimations()">
+                    Animations
+                </button>
+                <a class="btn" href="mailto:anirudhk0019@gmail.com">Email</a>
+                <a class="btn" href="#">GitHub</a>
+                <a class="btn" href="#">LinkedIn</a>
+            </div>
+        </header>
+
+        <main>
+            <!-- SYSTEM OVERVIEW -->
+            <section class="full" data-expandable="true">
+                <div class="section-header">System Overview</div>
+                <div class="section-content kv">
+                    <div class="kv-key">Role</div>
+                    <div>SDE-1 — Infrastructure</div>
+                    <div class="kv-key">Focus</div>
+                    <div>Kubernetes, Observability, Cloud Platforms</div>
+                    <div class="kv-key">Stack</div>
+                    <div>AWS · EKS · Terraform · Golang · Databricks</div>
+                    <div class="kv-key">Location</div>
+                    <div>India</div>
+                    <div class="kv-key">Contact</div>
+                    <div>+91-7986327017 · anirudhk0019@gmail.com</div>
+                </div>
+                <template class="expanded-content">
+                    <div class="expanded-box">
+                        <p>
+                            This system represents a production-grade
+                            infrastructure engineer focused on reliability,
+                            scale, and operational excellence.
+                        </p>
+                        <p>
+                            Primary interests include Kubernetes control-plane
+                            extensions, observability pipelines, cost-aware
+                            cloud design, and internal developer platforms.
+                        </p>
+                    </div>
+                </template>
+            </section>
+
+            <!-- EXPERIENCE -->
+            <section>
+                <div class="section-header">Experience</div>
+                <div class="section-content">
+                    <div class="job">
+                        <div class="job-title">AstroTalk — Infrastructure</div>
+                        <div class="job-meta">Jun 2025 – Present · Noida</div>
+                        <ul>
+                            <li>
+                                Built CDC infrastructure reducing costs by 10×
+                                via on‑prem lakehouse design.
+                            </li>
+                            <li>
+                                Developed Kubernetes Operator in Golang for
+                                post‑deploy lifecycle hooks.
+                            </li>
+                            <li>
+                                AI Slack bot for Kubernetes ops, cutting
+                                incident triage time by 85%.
+                            </li>
+                            <li>
+                                Observability stack across 3 EKS clusters and
+                                20+ microservices.
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="job">
+                        <div class="job-title">Roundglass H2O — Platform</div>
+                        <div class="job-meta">Jan 2025 – Jun 2025 · Mohali</div>
+                        <ul>
+                            <li>
+                                CI/CD automation using Jenkins and Dockerized
+                                production services.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SKILLS -->
+            <section>
+                <div class="section-header">Capabilities</div>
+                <div class="section-content">
+                    <div class="skill-group">
+                        <div class="skill-title">Languages</div>
+                        <div class="skill-list">
+                            Python · Go · TypeScript · Bash · C++
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <div class="skill-title">Infrastructure</div>
+                        <div class="skill-list">
+                            AWS · EKS · Terraform · Helm · Jenkins
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <div class="skill-title">Observability</div>
+                        <div class="skill-list">
+                            Prometheus · Grafana · VictoriaMetrics · ELK ·
+                            OpenTelemetry
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROJECTS -->
+            <section>
+                <div class="section-header">Deployments</div>
+                <div class="section-content">
+                    <div class="project">
+                        <div class="project-name">
+                            E‑Notarization (Blockchain)
+                        </div>
+                        <div class="project-desc">
+                            Solidity smart contracts, IPFS storage, verifiable
+                            records.
+                        </div>
+                    </div>
+                    <div class="project">
+                        <div class="project-name">P2P Video Calling</div>
+                        <div class="project-desc">
+                            WebRTC + Node.js signaling with scalable
+                            architecture.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- METRICS -->
+            <section>
+                <div class="section-header">Metrics</div>
+                <div class="section-content metrics">
+                    <div class="metric">
+                        <div class="metric-value">1775</div>
+                        <div class="metric-label">LeetCode Rating</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">400+</div>
+                        <div class="metric-label">Problems Solved</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">Top 10%</div>
+                        <div class="metric-label">Global Rank</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>© Anirudh — Built for performance, not noise</footer>
+
+        <script>
+            let expandedSection = null;
+            let injectedNode = null;
+
+            document.querySelectorAll("main section").forEach((section) => {
+                section.addEventListener("click", (e) => {
+                    if (expandedSection) return;
+
+                    const template = section.querySelector(".expanded-content");
+                    if (template) {
+                        injectedNode = template.content.cloneNode(true);
+                        section
+                            .querySelector(".section-content")
+                            ?.appendChild(injectedNode);
+                    }
+
+                    section.classList.add("expanded");
+                    document.body.classList.add("has-expanded");
+                    expandedSection = section;
+                    e.stopPropagation();
+                });
+            });
+
+            function collapseExpanded() {
+                if (!expandedSection) return;
+
+                if (injectedNode) {
+                    const container =
+                        expandedSection.querySelector(".section-content");
+                    if (container && container.lastElementChild) {
+                        container.removeChild(container.lastElementChild);
+                    }
+                    injectedNode = null;
+                }
+
+                expandedSection.classList.remove("expanded");
+                document.body.classList.remove("has-expanded");
+                expandedSection = null;
+            }
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") collapseExpanded();
+            });
+
+            document.addEventListener("click", () => collapseExpanded());
+
+            window.toggleAnimations = function () {
+                document.body.classList.toggle("animations-enabled");
+            };
+        </script>
+    </body>
+</html>
